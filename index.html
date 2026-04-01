@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Result Portal</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f6f9;
+      text-align: center;
+    }
+
+    .container {
+      width: 500px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px #ccc;
+    }
+
+    input, button {
+      padding: 10px;
+      width: 90%;
+      margin: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px;
+    }
+
+    th {
+      background: #eee;
+    }
+
+    .fail { color: red; }
+    .pass { color: green; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Online Result Portal</h2>
+
+  <input type="text" id="roll" placeholder="Enter Roll Number">
+  <button onclick="checkResult()">Check Result</button>
+
+  <div id="result"></div>
+</div>
+
+<script>
+
+// ?? DATABASE (YAHAN EDIT KARNA HAI)
+const students = {
+  "422466": {
+    name: "Muhammad Iqbal",
+    subjects: {
+      English: 119,
+      Math: 138,
+      Physics: 69,
+      Chemistry: 72
+    }
+  },
+
+  "123456": {
+    name: "Ali Khan",
+    subjects: {
+      English: 100,
+      Math: 120,
+      Physics: 60,
+      Chemistry: 65
+    }
+  }
+};
+
+
+// ?? FUNCTION
+function checkResult() {
+  let roll = document.getElementById("roll").value.trim();
+  let output = document.getElementById("result");
+
+  if (students[roll]) {
+    let s = students[roll];
+    let total = 0;
+    let max = 0;
+
+    let table = "<table><tr><th>Subject</th><th>Marks</th></tr>";
+
+    for (let sub in s.subjects) {
+      let marks = s.subjects[sub];
+      total += marks;
+      max += 150; // har subject 150 assume
+      table += `<tr><td>${sub}</td><td>${marks}</td></tr>`;
+    }
+
+    table += "</table>";
+
+    let percent = ((total / max) * 100).toFixed(2);
+
+    let grade = "Fail";
+    let status = "fail";
+
+    if (percent >= 80) { grade = "A+"; status="pass"; }
+    else if (percent >= 70) { grade = "A"; status="pass"; }
+    else if (percent >= 60) { grade = "B"; status="pass"; }
+    else if (percent >= 50) { grade = "C"; status="pass"; }
+
+    output.innerHTML = `
+      <h3>${s.name}</h3>
+      ${table}
+      <br><b>Total:</b> ${total} / ${max}
+      <br><b>Percentage:</b> ${percent}%
+      <br><b>Grade:</b> ${grade}
+      <br><b class="${status}">Status: ${status.toUpperCase()}</b>
+    `;
+  } 
+  else {
+    output.innerHTML = "<span class='fail'>Result Not Found</span>";
+  }
+}
+
+</script>
+
+</body>
+</html>
